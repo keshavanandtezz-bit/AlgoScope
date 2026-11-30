@@ -137,15 +137,21 @@ def investigate_case(request: InvestigatorRequest) -> dict[str, Any]:
         diagnosis = diagnose_video(signals, ranking)
         evidence = {
     "signal_definitions": {
-        "hook.raw": (
-            "viewers_at_30s / views_started; "
-            "fraction of views started reaching 30 seconds"
-        ),
-        "hook.value": (
-            "smoothed retention transformed using odds saturation; "
-            "not a viewer percentage"
-        ),
-    },
+    "avd.raw": (
+        "avg_view_duration_sec / video_length_sec; "
+        "unitless proportion of video length watched on average. "
+        "For example, 0.30 means 30% of the video length watched "
+        "on average, not 0.30 seconds."
+    ),
+    "hook.raw": (
+        "viewers_at_30s / views_started; "
+        "fraction of views started reaching 30 seconds"
+    ),
+    "hook.value": (
+        "smoothed retention transformed using odds saturation; "
+        "not a viewer percentage"
+    ),
+},
     "video_stats": request.stats.model_dump(),
     "computed_signals": signals.model_dump(),
     "illustrative_ranking": ranking,
