@@ -248,7 +248,7 @@ def investigate_case(request: InvestigatorRequest) -> dict[str, Any]:
                 "content": content[:1500]
             })
     messages.append({"role":"user","content":"Video evidence JSON:\\n"+json.dumps(evidence,ensure_ascii=False,default=str)+"\\n\\nQuestion: "+question})
-    model=os.getenv("GROQ_MODEL","llama-3.3-70b-versatile").strip()
+    model=os.getenv("GROQ_MODEL","openai/gpt-oss-120b").strip()
     payload=json.dumps({"model":model,"messages":messages,"temperature":0.25,"max_tokens":900}).encode()
     url = "https://api.groq.com/openai/v1/chat/completions"
     req = Request(
